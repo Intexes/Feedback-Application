@@ -419,3 +419,239 @@ body.sidebar-open { overflow: hidden; }
 body.sidebar-open .main-content-wrapper, body.sidebar-open .Main_window {
     transform: translateX(-260px);
 }
+
+.reviews-list-panel.collapsed {
+    width: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    opacity: 0;
+    overflow: hidden;
+    margin-right: -30px; /* Компенсация gap у .workspace-split */
+}
+
+/* === AI ЧАТ-БОТ (FEEDBACKET ASSISTANT) === */
+.fb-chat-widget {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9990;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.fb-chat-toggle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--button-bg);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 25px var(--shadow-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fb-chat-toggle:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(67, 180, 224, 0.4);
+}
+
+.fb-chat-window {
+    position: absolute;
+    bottom: 76px;
+    right: 0;
+    width: 370px;
+    height: 500px;
+    background: var(--dropdown-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px var(--shadow-color);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px) scale(0.97);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fb-chat-window.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.fb-chat-header {
+    padding: 16px 20px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fb-chat-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fb-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.fb-chat-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.fb-chat-header span {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+}
+
+.fb-chat-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.fb-chat-close:hover {
+    color: var(--text-color);
+}
+
+.fb-chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fb-msg {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: fadeIn 0.25s ease;
+}
+
+.fb-msg.bot {
+    align-self: flex-start;
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 4px;
+}
+
+.fb-msg.user {
+    align-self: flex-end;
+    background: var(--button-bg);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.fb-chat-chips {
+    padding: 10px 14px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    border-top: 1px solid var(--border-color);
+    scrollbar-width: none;
+}
+
+.fb-chat-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.fb-chip {
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fb-chip:hover {
+    border-color: var(--button-bg);
+    color: var(--button-bg);
+}
+
+.fb-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--header-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+.fb-chat-input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.fb-chat-input:focus {
+    border-color: var(--button-bg);
+}
+
+.fb-chat-send {
+    background: var(--button-bg);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.fb-chat-send:hover {
+    opacity: 0.9;
+}
+
+/* Индикатор набора текста */
+.fb-typing {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .fb-chat-window {
+        width: calc(100vw - 32px);
+        right: -12px;
+        height: 430px;
+    }
+}
