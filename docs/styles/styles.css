@@ -220,10 +220,10 @@ body.sidebar-open { overflow: hidden; }
 
 /* ГЛАВНАЯ СТРАНИЦА */
 .dashboard-grid { padding: 40px 30px; display: flex; flex-direction: column; gap: 30px; }
-.dashboard-split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; }
+.dashboard-split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; align-items: stretch; }
 
 /* Слайдер новостей */
-.news-slider-container { position: relative; height: 380px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow-color); }
+.news-slider-container { position: relative; height: 100%; min-height: 380px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow-color); }
 .slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out; display: flex; align-items: flex-end; padding: 40px; box-sizing: border-box; z-index: 1; }
 .slide.active { opacity: 1; z-index: 2; }
 .slide-bg { position: absolute; top:0; left:0; width:100%; height:100%; background-size: cover; background-position: center; transition: transform 1.5s ease-out; }
@@ -252,7 +252,76 @@ body.sidebar-open { overflow: hidden; }
 .bar-segment.neu { background: #64748b; }
 .bar-segment.neg { background: #ef4444; }
 .sentiment-legends { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+.sentiment-chart-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 16px;
+    padding: 10px 0;
+}
 
+.sentiment-donut-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sentiment-donut {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: conic-gradient(#10b981 0% 75%, #64748b 75% 95%, #ef4444 95% 100%);
+    box-shadow: 0 8px 25px var(--shadow-color);
+    transition: background 0.5s ease;
+}
+
+.sentiment-donut::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: var(--dropdown-bg);
+    box-shadow: inset 0 2px 6px var(--shadow-color);
+}
+
+.sentiment-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 175px;
+    margin-left: auto;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--text-color);
+}
+
+.legend-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
 /* Метрики */
 .efficiency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin-top: 20px; }
 .eff-item { background: var(--input-bg); padding: 20px; border-radius: 14px; border: 1px solid var(--border-color); }
