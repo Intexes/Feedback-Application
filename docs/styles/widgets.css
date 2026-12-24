@@ -1,0 +1,672 @@
+/* === AI ЧАТ-БОТ (FEEDBACKET ASSISTANT) === */
+.fb-chat-widget {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9990;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.fb-chat-toggle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--button-bg);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 25px var(--shadow-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fb-chat-toggle:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(67, 180, 224, 0.4);
+}
+
+.fb-chat-window {
+    position: absolute;
+    bottom: 76px;
+    right: 0;
+    width: 370px;
+    height: 500px;
+    background: var(--dropdown-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px var(--shadow-color);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px) scale(0.97);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fb-chat-window.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.fb-chat-header {
+    padding: 16px 20px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fb-chat-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fb-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.fb-chat-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.fb-chat-header span {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+}
+
+.fb-chat-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.fb-chat-close:hover {
+    color: var(--text-color);
+}
+
+.fb-chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fb-msg {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: fadeIn 0.25s ease;
+}
+
+.fb-msg.bot {
+    align-self: flex-start;
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 4px;
+}
+
+.fb-msg.user {
+    align-self: flex-end;
+    background: var(--button-bg);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.fb-chat-chips {
+    padding: 10px 14px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    border-top: 1px solid var(--border-color);
+    scrollbar-width: none;
+}
+
+.fb-chat-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.fb-chip {
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fb-chip:hover {
+    border-color: var(--button-bg);
+    color: var(--button-bg);
+}
+
+.fb-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--header-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+.fb-chat-input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.fb-chat-input:focus {
+    border-color: var(--button-bg);
+}
+
+.fb-chat-send {
+    background: var(--button-bg);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.fb-chat-send:hover {
+    opacity: 0.9;
+}
+
+.fb-typing {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* === КОЛОКОЛЬЧИК УВЕДОМЛЕНИЙ В ШАПКЕ === */
+.notif-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notif-bell-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    transition: all 0.2s ease;
+}
+
+.notif-bell-btn:hover {
+    border-color: var(--button-bg);
+    background: var(--item-hover);
+}
+
+.notif-red-dot {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    border: 1px solid var(--sidebar-bg);
+    display: none;
+}
+
+.notif-red-dot.active {
+    display: block;
+}
+
+.notif-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 340px;
+    background: var(--dropdown-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px var(--shadow-color);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 9995;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.notif-dropdown.active {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+.notif-dropdown-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.notif-count-badge {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.notif-items-list {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.notif-preview-item {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.notif-preview-item:hover {
+    background: var(--item-hover);
+}
+
+.notif-item-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.notif-item-author {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-color);
+    margin-bottom: 3px;
+}
+
+.notif-item-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.notif-footer-link {
+    padding: 12px 18px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--button-bg);
+    text-decoration: none;
+    background: var(--header-bg);
+    transition: opacity 0.2s;
+}
+
+.notif-footer-link:hover {
+    opacity: 0.85;
+}
+
+/* === ГЛОБАЛЬНЫЙ ПОИСК И СТАРТОВЫЕ ПЛИТКИ === */
+.search-results-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 380px;
+    background: var(--dropdown-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px var(--shadow-color);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 9996;
+    display: none;
+    flex-direction: column;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.search-results-dropdown.active {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+.search-result-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.2s;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background: var(--item-hover);
+}
+
+.search-quick-section {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search-quick-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.search-quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.search-quick-tile {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.search-quick-tile:hover {
+    border-color: var(--button-bg);
+    background: var(--item-hover);
+    transform: translateY(-1px);
+}
+
+.search-quick-tile strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.search-quick-tile span {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* === АККОРДЕОН ИСТОРИИ И ЗАГЛУШКА ПУСТОЙ ОЧЕРЕДИ В WORKSPACE === */
+.empty-workspace-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    min-height: 320px;
+    gap: 14px;
+}
+
+.empty-state-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.empty-workspace-state h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.empty-workspace-state p {
+    margin: 0;
+    max-width: 400px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.processed-history-box {
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: 16px;
+box-shadow: 0 4px 20px var(--shadow-color);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+overflow: hidden;
+transition: all 0.3s ease;
+}
+.history-accordion-header {
+padding: 16px 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+user-select: none;
+transition: background 0.2s;
+}
+.history-accordion-header:hover {
+background: var(--item-hover);
+}
+.history-header-left {
+display: flex;
+align-items: center;
+gap: 10px;
+font-size: 15px;
+font-weight: 700;
+color: var(--text-color);
+}
+.history-count-pill {
+background: var(--input-bg);
+border: 1px solid var(--border-color);
+color: var(--button-bg);
+padding: 2px 10px;
+border-radius: 12px;
+font-size: 12px;
+font-weight: 700;
+}
+.history-arrow {
+font-size: 12px;
+color: var(--text-muted);
+transition: transform 0.3s ease;
+}
+.processed-history-box.expanded .history-arrow {
+transform: rotate(180deg);
+}
+.history-accordion-body {
+display: none;
+padding: 0 24px 24px 24px;
+border-top: 1px solid var(--border-color);
+flex-direction: column;
+gap: 16px;
+}
+.processed-history-box.expanded .history-accordion-body {
+display: flex;
+animation: fadeIn 0.25s ease;
+}
+.history-controls-wrapper {
+display: flex;
+flex-direction: column;
+gap: 10px;
+padding-top: 16px;
+}
+.history-filters-bar {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+}
+.history-filter-select {
+background: var(--input-bg);
+border: 1px solid var(--border-color);
+border-radius: 10px;
+padding: 8px 14px;
+color: var(--text-color);
+font-family: inherit;
+font-size: 13px;
+outline: none;
+cursor: pointer;
+transition: border-color 0.2s;
+}
+.history-filter-select:focus,
+.history-filter-select:hover {
+border-color: var(--button-bg);
+}
+.history-filter-select option {
+background: var(--dropdown-bg);
+color: var(--text-color);
+}
+.history-local-search {
+width: 100%;
+background: var(--input-bg);
+border: 1px solid var(--border-color);
+border-radius: 10px;
+padding: 9px 14px;
+color: var(--text-color);
+font-family: inherit;
+font-size: 13px;
+outline: none;
+box-sizing: border-box;
+transition: border-color 0.2s;
+}
+.history-local-search:focus {
+border-color: var(--button-bg);
+}
+.history-cards-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+max-height: 360px;
+overflow-y: auto;
+padding-right: 4px;
+}
+.history-review-card {
+background: var(--input-bg);
+border: 1px solid var(--border-color);
+border-radius: 12px;
+padding: 15px 18px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+transition: all 0.3s ease;
+}
+.history-review-card.highlight-found {
+border-color: var(--button-bg);
+box-shadow: 0 0 0 2px rgba(67, 180, 224, 0.35);
+background: var(--item-hover);
+}
+.history-card-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 12px;
+color: var(--text-muted);
+}
+.history-status-tag {
+background: rgba(16, 185, 129, 0.12);
+color: #10b981;
+padding: 2px 8px;
+border-radius: 6px;
+font-size: 11px;
+font-weight: 600;
+}
+.history-guest-text {
+font-size: 13px;
+color: var(--text-color);
+line-height: 1.5;
+}
+.history-hotel-reply {
+font-size: 12px;
+color: var(--text-muted);
+background: var(--header-bg);
+padding: 10px 12px;
+border-radius: 8px;
+border-left: 3px solid var(--button-bg);
+line-height: 1.45;
+}
+mark.fb-search-mark {
+background: rgba(67, 180, 224, 0.35);
+color: inherit;
+padding: 1px 4px;
+border-radius: 4px;
+box-shadow: 0 0 8px rgba(67, 180, 224, 0.4);
+transition: background 1.2s ease, box-shadow 1.2s ease;
+}
+mark.fb-search-mark.fading-out {
+background: transparent;
+box-shadow: none;
+}
+@media (max-width: 520px) {
+.fb-chat-window { width: calc(100vw - 32px); right: -12px; height: 430px; }
+.notif-dropdown { width: 290px; right: -50px; }
+.search-results-dropdown { width: 290px; }
+}
